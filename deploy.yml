@@ -1,0 +1,17 @@
+---                                                                           
+  - name: Deploy System Monitor Container
+    hosts: local
+    become: true
+    tasks:
+      - name: Pull the system-monitor image
+        containers.podman.podman_image:                                         
+          name: system-monitor
+          state: present                                                        
+                  
+      - name: Run the system-monitor container                                  
+        containers.podman.podman_container:
+          name: system-monitor                                                  
+          image: system-monitor
+          state: started
+          rm: true
+
